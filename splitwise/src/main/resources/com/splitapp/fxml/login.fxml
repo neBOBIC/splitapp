@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="com.splitapp.controller.LoginController"
+      alignment="CENTER" style="-fx-background-color:#1a1a2e;">
+    <VBox alignment="CENTER" spacing="8" style="-fx-padding:50 60 50 60;">
+        <Label text="💸 SplitApp" styleClass="app-title"/>
+        <Label text="Shared Expense Manager" styleClass="app-subtitle"/>
+        <Region prefHeight="24"/>
+        <VBox styleClass="card" spacing="14" maxWidth="380" minWidth="320">
+            <Label text="Sign In" styleClass="card-title"/>
+            <VBox spacing="4">
+                <Label text="Email" styleClass="field-label"/>
+                <TextField fx:id="emailField" promptText="your@email.com" styleClass="text-input"/>
+            </VBox>
+            <VBox spacing="4">
+                <Label text="Password" styleClass="field-label"/>
+                <PasswordField fx:id="passwordField" promptText="Password" styleClass="text-input"/>
+            </VBox>
+            <Label fx:id="errorLabel" styleClass="error-label" wrapText="true"/>
+            <Button fx:id="loginButton" text="Sign In" onAction="#handleLogin" styleClass="btn-primary" maxWidth="Infinity"/>
+            <HBox alignment="CENTER">
+                <Hyperlink text="Don't have an account? Register" onAction="#goToRegister" styleClass="link"/>
+            </HBox>
+        </VBox>
+    </VBox>
+</VBox>

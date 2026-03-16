@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="com.splitapp.controller.RegisterController"
+      alignment="CENTER" style="-fx-background-color:#1a1a2e;">
+    <VBox alignment="CENTER" spacing="8" style="-fx-padding:40 60 40 60;">
+        <Label text="💸 SplitApp" styleClass="app-title"/>
+        <Label text="Create your account" styleClass="app-subtitle"/>
+        <Region prefHeight="16"/>
+        <VBox styleClass="card" spacing="14" maxWidth="380" minWidth="320">
+            <Label text="Register" styleClass="card-title"/>
+            <VBox spacing="4">
+                <Label text="Display Name" styleClass="field-label"/>
+                <TextField fx:id="nameField" promptText="Your name" styleClass="text-input"/>
+            </VBox>
+            <VBox spacing="4">
+                <Label text="Email" styleClass="field-label"/>
+                <TextField fx:id="emailField" promptText="your@email.com" styleClass="text-input"/>
+            </VBox>
+            <VBox spacing="4">
+                <Label text="Password (min 6 chars)" styleClass="field-label"/>
+                <PasswordField fx:id="passwordField" promptText="Password" styleClass="text-input"/>
+            </VBox>
+            <VBox spacing="4">
+                <Label text="Confirm Password" styleClass="field-label"/>
+                <PasswordField fx:id="confirmField" promptText="Repeat password" styleClass="text-input"/>
+            </VBox>
+            <Label fx:id="errorLabel" styleClass="error-label" wrapText="true"/>
+            <Button fx:id="registerButton" text="Create Account" onAction="#handleRegister" styleClass="btn-primary" maxWidth="Infinity"/>
+            <HBox alignment="CENTER">
+                <Hyperlink text="Already have an account? Sign in" onAction="#goToLogin" styleClass="link"/>
+            </HBox>
+        </VBox>
+    </VBox>
+</VBox>

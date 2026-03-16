@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.splitapp.controller.GroupDetailController"
+            style="-fx-background-color:#1a1a2e;">
+
+    <!-- TOP BAR -->
+    <top>
+        <HBox styleClass="topbar" alignment="CENTER_LEFT" spacing="10">
+            <Button text="← Back" onAction="#goBack" styleClass="btn-outline-sm"/>
+            <VBox spacing="2">
+                <Label fx:id="groupNameLabel" text="Group" styleClass="topbar-title"/>
+                <Label fx:id="groupDescLabel" text="" style="-fx-text-fill:#888; -fx-font-size:11;"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="inviteCodeLabel" style="-fx-text-fill:#60a5fa; -fx-font-size:11; -fx-font-weight:bold;"/>
+            <Button text="✏ Edit"    onAction="#handleEditGroup"   styleClass="btn-outline-sm"/>
+            <Button text="🗑 Delete" onAction="#handleDeleteGroup"  styleClass="btn-danger-sm"/>
+            <Button text="📄 Export PDF" onAction="#handleExportPdf" styleClass="btn-secondary-sm"/>
+        </HBox>
+    </top>
+
+    <!-- TABS -->
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE"
+                 style="-fx-background-color:#1a1a2e; -fx-tab-min-width:100;">
+
+            <!-- ===== EXPENSES TAB ===== -->
+            <Tab text="💰 Expenses">
+                <VBox spacing="12" style="-fx-padding:16;">
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Button text="＋ Add Expense" onAction="#handleAddExpense" styleClass="btn-primary"/>
+                        <Button text="🗑 Delete"      onAction="#handleDeleteExpense" styleClass="btn-danger"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label text="Filter:" style="-fx-text-fill:#888;"/>
+                        <ComboBox fx:id="filterCategory" prefWidth="140" styleClass="combo-box"/>
+                        <TextField fx:id="filterSearch" promptText="Search…" prefWidth="160" styleClass="text-input"/>
+                    </HBox>
+                    <TableView fx:id="expenseTable" VBox.vgrow="ALWAYS" styleClass="data-table">
+                        <columns>
+                            <TableColumn fx:id="colDate"     text="Date"        prefWidth="95"/>
+                            <TableColumn fx:id="colDesc"     text="Description" prefWidth="260"/>
+                            <TableColumn fx:id="colCategory" text="Category"    prefWidth="110"/>
+                            <TableColumn fx:id="colPaidBy"   text="Paid By"     prefWidth="130"/>
+                            <TableColumn fx:id="colAmount"   text="Amount"      prefWidth="120"/>
+                        </columns>
+                        <placeholder>
+                            <Label text="No expenses yet. Add the first one!"
+                                   style="-fx-text-fill:#aaa; -fx-font-size:13;"/>
+                        </placeholder>
+                    </TableView>
+                </VBox>
+            </Tab>
+
+            <!-- ===== BALANCES TAB ===== -->
+            <Tab text="⚖ Balances">
+                <ScrollPane fitToWidth="true" style="-fx-background:#1a1a2e; -fx-background-color:#1a1a2e;">
+                    <VBox fx:id="balancesBox" spacing="8" style="-fx-padding:16;"/>
+                </ScrollPane>
+            </Tab>
+
+            <!-- ===== SIMPLIFIED DEBTS TAB ===== -->
+            <Tab text="🔄 Simplified Debts">
+                <ScrollPane fitToWidth="true" style="-fx-background:#1a1a2e; -fx-background-color:#1a1a2e;">
+                    <VBox fx:id="debtsBox" spacing="10" style="-fx-padding:16;">
+                        <Label text="Minimum payments to settle all debts:"
+                               style="-fx-text-fill:#aaa; -fx-font-size:12;"/>
+                    </VBox>
+                </ScrollPane>
+            </Tab>
+
+            <!-- ===== CHARTS TAB ===== -->
+            <Tab text="📊 Charts">
+                <ScrollPane fitToWidth="true" style="-fx-background:#1a1a2e; -fx-background-color:#1a1a2e;">
+                    <VBox spacing="16" style="-fx-padding:16;">
+                        <Label text="Expenses by Category" styleClass="section-title"/>
+                        <PieChart fx:id="pieChart" prefHeight="260" animated="false"
+                                  style="-fx-background-color:#16213e;"/>
+                        <Label text="Contribution per Member" styleClass="section-title"/>
+                        <BarChart fx:id="barChart" prefHeight="260" animated="false"
+                                  style="-fx-background-color:#16213e;">
+                            <xAxis><CategoryAxis fx:id="barXAxis"/></xAxis>
+                            <yAxis><NumberAxis fx:id="barYAxis" label="MDL"/></yAxis>
+                        </BarChart>
+                    </VBox>
+                </ScrollPane>
+            </Tab>
+
+            <!-- ===== MEMBERS TAB ===== -->
+            <Tab text="👥 Members">
+                <VBox spacing="10" style="-fx-padding:16;">
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Group Members" styleClass="section-title"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button text="Remove Selected" onAction="#handleRemoveMember" styleClass="btn-danger"/>
+                    </HBox>
+                    <ListView fx:id="membersList" VBox.vgrow="ALWAYS"
+                              style="-fx-background-color:#16213e; -fx-border-color:#0f3460; -fx-border-radius:8;"/>
+                </VBox>
+            </Tab>
+
+        </TabPane>
+    </center>
+</BorderPane>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.splitapp.controller.DashboardController"
+            style="-fx-background-color:#1a1a2e;">
+    <top>
+        <HBox styleClass="topbar" alignment="CENTER_LEFT" spacing="12">
+            <Label text="💸 SplitApp" styleClass="topbar-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="welcomeLabel" styleClass="topbar-user"/>
+            <Button text="Logout" onAction="#handleLogout" styleClass="btn-outline-sm"/>
+        </HBox>
+    </top>
+    <center>
+        <VBox spacing="16" style="-fx-padding:24;">
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="My Groups" style="-fx-text-fill:#e0e0e0; -fx-font-size:20; -fx-font-weight:bold;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="＋  New Group"  onAction="#handleCreateGroup" styleClass="btn-primary"/>
+                <Button text="🔗  Join Group" onAction="#handleJoinGroup"   styleClass="btn-secondary"/>
+            </HBox>
+            <Label fx:id="statusLabel" styleClass="status-label"/>
+            <ScrollPane fitToWidth="true" style="-fx-background:#1a1a2e; -fx-background-color:#1a1a2e;" VBox.vgrow="ALWAYS">
+                <FlowPane fx:id="groupsPane" hgap="16" vgap="16" style="-fx-padding:4;"/>
+            </ScrollPane>
+        </VBox>
+    </center>
+</BorderPane>

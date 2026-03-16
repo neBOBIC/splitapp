@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.splitapp.controller.AddExpenseController"
+      spacing="0" style="-fx-background-color:#1a1a2e;">
+    <VBox spacing="14" style="-fx-padding:24;">
+        <Label text="Add Expense" styleClass="card-title"/>
+
+        <GridPane hgap="16" vgap="10">
+            <Label text="Amount (MDL):" GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="field-label"/>
+            <TextField fx:id="amountField" promptText="e.g. 150.00"
+                       GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="200" styleClass="text-input"/>
+
+            <Label text="Description:"   GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="field-label"/>
+            <TextField fx:id="descField" promptText="What was it for?"
+                       GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="200" styleClass="text-input"/>
+
+            <Label text="Category:"      GridPane.columnIndex="0" GridPane.rowIndex="2" styleClass="field-label"/>
+            <ComboBox fx:id="categoryCombo" GridPane.columnIndex="1" GridPane.rowIndex="2" prefWidth="200" styleClass="combo-box"/>
+
+            <Label text="Paid by:"       GridPane.columnIndex="0" GridPane.rowIndex="3" styleClass="field-label"/>
+            <ComboBox fx:id="payerCombo" GridPane.columnIndex="1" GridPane.rowIndex="3" prefWidth="200" styleClass="combo-box"/>
+
+            <Label text="Date:"          GridPane.columnIndex="0" GridPane.rowIndex="4" styleClass="field-label"/>
+            <DatePicker fx:id="datePicker" GridPane.columnIndex="1" GridPane.rowIndex="4" prefWidth="200"/>
+
+            <Label text="Split type:"    GridPane.columnIndex="0" GridPane.rowIndex="5" styleClass="field-label"/>
+            <ComboBox fx:id="splitCombo" GridPane.columnIndex="1" GridPane.rowIndex="5" prefWidth="200" styleClass="combo-box"/>
+        </GridPane>
+
+        <VBox spacing="6">
+            <Label text="Participants:" styleClass="field-label"/>
+            <ScrollPane fitToWidth="true" prefHeight="160"
+                        style="-fx-background:#16213e; -fx-background-color:#16213e; -fx-border-color:#0f3460; -fx-border-radius:6;">
+                <VBox fx:id="participantsBox" spacing="4" style="-fx-padding:8;"/>
+            </ScrollPane>
+        </VBox>
+
+        <Label fx:id="statusLabel" styleClass="error-label" wrapText="true"/>
+
+        <HBox spacing="12" alignment="CENTER_RIGHT">
+            <Button text="Cancel" onAction="#handleCancel" styleClass="btn-outline"/>
+            <Button fx:id="saveButton" text="Save Expense" onAction="#handleSave" styleClass="btn-primary" minWidth="140"/>
+        </HBox>
+    </VBox>
+</VBox>
